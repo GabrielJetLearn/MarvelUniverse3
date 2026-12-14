@@ -1,0 +1,121 @@
+
+<html>
+<head>
+    <title>Marvel Character</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a href="index.html" class="close">← Back to Marvel Universe</a>
+
+    <div class="profile">
+        <h1 id="name">Character</h1>
+
+        <img id="image" src="" alt="Marvel character">
+
+        <p id="description"></p>
+
+<h3>MCU Video</h3>
+
+<iframe
+    id="video"
+    width="300"
+    height="170"
+    src=""
+    title="Marvel character trailer"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+</iframe>
+    </div>
+
+    <script>
+
+const characters = {
+    "iron-man": {
+        name: "Iron Man",
+        image: "images/iron-man.jpg",
+        description: "Tony Stark is a genius inventor who builds an armored suit to protect the world. His suit provides flight, weapons, and advanced technology.",
+        video: "8ugaeA-nMTc"
+    },
+
+    "captain-america": {
+        name: "Captain America",
+        image: "images/captain-america.jpg",
+        description: "Steve Rogers becomes a super-soldier during World War II. He has enhanced strength, endurance, and a nearly indestructible shield.",
+        video: "JerVrbLldXw"
+    },
+
+    "thor": {
+        name: "Thor",
+        image: "images/thor.jpg",
+        description: "Thor is the Asgardian God of Thunder. He controls lightning and possesses immense strength, using powerful weapons such as Mjolnir and Stormbreaker.",
+        video: "JOddp-nlNvQ"
+    },
+
+    "hulk": {
+        name: "Hulk",
+        image: "images/hulk.jpg",
+        description: "Bruce Banner transforms into the Hulk after exposure to gamma radiation. Hulk has incredible strength, durability, and healing abilities.",
+        video: "xbqNb2PFKKA"
+    },
+
+    "thanos": {
+        name: "Thanos",
+        image: "images/thanos.jpg",
+        description: "Thanos is a powerful warlord who seeks the Infinity Stones to wipe out half of all life. He possesses immense strength and combat skills.",
+        video: "8BLyXCJis_I"
+    },
+
+    "loki": {
+        name: "Loki",
+        image: "images/loki.jpg",
+        description: "Loki is the God of Mischief and Thor's adopted brother. He uses magic, illusions, and shapeshifting to deceive his enemies.",
+        video: "nW948Va-l10"
+    },
+
+    "ultron": {
+        name: "Ultron",
+        image: "images/ultron.jpg",
+        description: "Ultron is an artificial intelligence created by Tony Stark and Bruce Banner. He has a robotic body, advanced intelligence, and the ability to control machines.",
+        video: "tmeOjFno6Do"
+    }
+};
+
+const selected = new URLSearchParams(
+    window.location.search
+).get("hero");
+
+const character = characters[selected];
+
+if (character) {
+    document.getElementById("name").textContent = character.name;
+
+    document.getElementById("image").src = character.image;
+    document.getElementById("image").alt = character.name;
+
+    document.getElementById("description").textContent =
+        character.description;
+
+    document.getElementById("video").src =
+        "https://www.youtube.com/embed/" + character.video;
+
+    document.getElementById("video").title =
+        character.name + " official trailer";
+
+    document.title = character.name;
+
+} else {
+    document.getElementById("name").textContent =
+        "Character not found";
+
+    document.getElementById("description").textContent =
+        "Return to the main page and select a character.";
+
+    document.getElementById("image").style.display = "none";
+    document.getElementById("video").style.display = "none";
+}
+
+    </script>
+
+</body>
+</html>

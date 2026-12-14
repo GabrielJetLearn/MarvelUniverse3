@@ -95,3 +95,25 @@ footer {
 h2.villains {
     color: #a35718;
 }
+/* MARVEL HEADER */
+
+.marvel-header {
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 35px;
+}
+
+.marvel-logo {
+    width: 220px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.marvel-header h1 {
+    color: #ffffff;
+    font-size: 42px;
+    font-weight: bold;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
